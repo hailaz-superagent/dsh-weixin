@@ -13,14 +13,19 @@ iLink 客户端。
   另有独立的「斜杠命令白名单」，控制谁可以用 `/model` 等命令。
 - **配对码**：白名单可以在页面手动粘贴微信用户 id（形如 `wxid_xxxx@im.wechat`），
   也可以生成 6 位限时配对码，让用户在微信里直接发送该码完成认领。
-- **斜杠命令**：`/help` `/new` `/reset` `/clear` `/model` `/preset` `/status` `/stop`
-  `/continue` `/whoami` `/unarchive` `/version`。
+- **多会话**：一个微信用户可以持有多条 DSH 会话。`/new` 开一条新的（旧的保留），
+  `/list` 列出全部并标出当前这条，`/use <序号>` 切回去；切走的会话不会被删除或清空，
+  只会释放本机句柄，下次切回时从磁盘恢复。
+- **斜杠命令**：`/help` `/new` `/reset` `/clear` `/list` `/use` `/model` `/preset`
+  `/status` `/stop` `/continue` `/whoami` `/unarchive` `/version`。
 - **富媒体**：收图片 / 文件 / 视频（自动下载、解密、落盘）；发文件与图片
   （`weixin_send_file`、present 声明的交付文件）。可选视觉理解工具
   `weixin_describe_image`。
 - **问答与审批**：`ask_user_question` 与审批请求以文本发到微信，用户回复编号 / `y` / `n`
   即可应答。
 - **长文分块**：按 `textChunkLimit`（默认 2000 字）分条发送。
+- **长代码块转文件**：围栏代码块超过 1200 字时，自动存成对应扩展名的文件发送，
+  正文里只留一行「已作为文件发送」，避免代码被切成多条消息无法复制；一次最多转 4 块。
 - **凭据持久化**：绑定结果写入 profile 的 `cordis.patch.yml`（`im-weixin` 条目），
   触发 HMR 自动重载；解绑会删除凭据并强制写回，回到未绑定态。
 

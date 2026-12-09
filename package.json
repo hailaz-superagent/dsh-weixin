@@ -1,10 +1,10 @@
 {
   "name": "dsh-weixin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "icon": "./assets/weixin.svg",
-  "description": "在个人微信（iLink 机器人协议）里直接对话 DeepSeek Harness agent。Personal WeChat (iLink) channel for DeepSeek Harness.",
+  "description": "\u5728\u4e2a\u4eba\u5fae\u4fe1\uff08iLink \u673a\u5668\u4eba\u534f\u8bae\uff09\u91cc\u76f4\u63a5\u5bf9\u8bdd DeepSeek Harness agent\u3002Personal WeChat (iLink) channel for DeepSeek Harness.",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",

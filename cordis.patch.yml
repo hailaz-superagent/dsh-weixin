@@ -1,0 +1,42 @@
+# dsh-weixin bundle patch
+#
+# 安装后 dsh 启动时自动加载这一行。凭据（token / accountId）由插件扫码绑定后
+# 写入 profile 的 cordis.patch.yml；这里留空即进入「扫码绑定」流程。
+#
+# 叠加顺序：dsh-base → 本 bundle patch → profile cordis.patch.yml → --patch
+- insert:
+    - id: im-weixin
+      name: 'dsh-weixin'
+      config:
+        # baseUrl 默认 https://ilinkai.weixin.qq.com，扫码发生 IDC 重定向时由登录结果覆盖
+        accountFile: ''
+        token: ''
+        accountId: ''
+        # provider/model 留空：从宿主默认模型路由继承，聊天里可用 /model 切换
+        directPrompt: ''
+        textChunkLimit: 2000
+        sessionIdleTimeout: 1800000
+        maxQueue: 20
+        processingTimeoutMs: 1800000
+        askTimeoutMs: 300000
+        messageHandlingMode: queue
+        showToolResults: false
+        debug: false
+        access:
+          c2cMode: open
+          c2cAllow: []
+        media:
+          enabled: true
+          maxMB: 20
+          ttlHours: 24
+        vision:
+          enabled: false
+          provider: ''
+          model: ''
+        sendFile:
+          restrictPaths: true
+          extraRoots: []
+          sendPresentedFiles: true
+          maxFiles: 4
+        proactiveDelivery:
+          externalTurns: c2c

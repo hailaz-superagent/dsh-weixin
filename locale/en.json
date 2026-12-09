@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Personal WeChat",
+    "description": "Connect your personal WeChat (Tencent iLink bot protocol) to DSH: message the bot from WeChat on your phone and talk to the agent directly, with long replies chunked and images or files received and sent. After installing and enabling the plugin, open Settings → Personal WeChat, scan the QR code with WeChat on your phone and confirm; the plugin stores the credentials in the current profile, reloads itself, and adds the scanning user to the direct-message allowlist so only allowlisted WeChat users can talk to the bot. In chat, /help, /new, /model, /preset, /status, /stop and /whoami are available. Limitations: direct messages only (personal WeChat has no groups); a single media item is capped at 20 MB; one token supports exactly one consumer, so do not run two instances on the same token; do not share a WeChat account with another WeChat channel. Turning the plugin off stops polling but keeps saved credentials; use Disconnect in the settings page to remove them.",
+    "detail": "docs/DETAIL.md"
+  }
+}
